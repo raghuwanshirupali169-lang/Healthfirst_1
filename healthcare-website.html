@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthFirst — Your Health, Our Priority</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --sky: #e8f4fd;
+    --sky-mid: #c5e3f7;
+    --blue: #3a8fc7;
+    --blue-deep: #1d6fa4;
+    --mint: #e6f7f1;
+    --green: #2daa72;
+    --green-deep: #1e8a5a;
+    --white: #ffffff;
+    --offwhite: #f7fbfe;
+    --text: #1a2f3e;
+    --text-muted: #5a7a8e;
+    --border: #d4eaf7;
+    --shadow: 0 4px 24px rgba(58,143,199,0.10);
+    --shadow-lg: 0 8px 48px rgba(58,143,199,0.16);
+    --radius: 18px;
+    --radius-sm: 10px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--offwhite);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  h1, h2, h3 { font-family: 'DM Serif Display', serif; line-height: 1.2; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 66px;
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: var(--shadow); }
+
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.45rem;
+    color: var(--blue-deep);
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 36px; height: 36px; background: var(--blue);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 1.1rem;
+  }
+
+  .nav-links { display: flex; gap: 4px; list-style: none; }
+  .nav-links a {
+    color: var(--text-muted); font-size: .88rem; font-weight: 500;
+    text-decoration: none; padding: 7px 14px; border-radius: 8px;
+    transition: all .2s;
+  }
+  .nav-links a:hover { color: var(--blue-deep); background: var(--sky); }
+
+  .nav-cta {
+    background: var(--blue); color: white !important;
+    border-radius: 10px; padding: 8px 18px !important;
+  }
+  .nav-cta:hover { background: var(--blue-deep) !important; color: white !important; }
+
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; background: none; border: none; padding: 4px;
+  }
+  .hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: .3s; }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #e0f2fe 0%, #f0fdf4 60%, #e8f4fd 100%);
+    display: flex; align-items: center;
+    padding: 90px 5% 60px;
+    position: relative; overflow: hidden;
+  }
+
+  #home::before {
+    content: '';
+    position: absolute; top: -120px; right: -120px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(58,143,199,.12), transparent 70%);
+    border-radius: 50%;
+  }
+  #home::after {
+    content: '';
+    position: absolute; bottom: -80px; left: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(45,170,114,.10), transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-content { flex: 1; max-width: 580px; position: relative; z-index: 1; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: white; border: 1px solid var(--border);
+    border-radius: 50px; padding: 6px 16px; font-size: .82rem;
+    color: var(--green-deep); font-weight: 600; margin-bottom: 28px;
+    box-shadow: var(--shadow);
+  }
+  .hero-badge::before { content: '●'; font-size: .5rem; color: var(--green); }
+
+  .hero-content h1 {
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+  .hero-content h1 em { color: var(--blue-deep); font-style: normal; }
+  .hero-content p {
+    font-size: 1.08rem; color: var(--text-muted);
+    max-width: 480px; margin-bottom: 36px;
+  }
+
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--blue); color: white;
+    padding: 13px 28px; border-radius: 12px;
+    font-weight: 600; font-size: .95rem;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all .25s; box-shadow: 0 4px 16px rgba(58,143,199,.35);
+  }
+  .btn-primary:hover { background: var(--blue-deep); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(58,143,199,.4); }
+
+  .btn-secondary {
+    background: white; color: var(--blue-deep);
+    padding: 13px 28px; border-radius: 12px;
+    font-weight: 600; font-size: .95rem;
+    text-decoration: none; border: 2px solid var(--border); cursor: pointer;
+    transition: all .25s;
+  }
+  .btn-secondary:hover { border-color: var(--blue); background: var(--sky); }
+
+  .hero-visual {
+    flex: 1; max-width: 480px; margin-left: 60px;
+    position: relative; z-index: 1;
+  }
+
+  .hero-card-main {
+    background: white; border-radius: 24px;
+    padding: 32px; box-shadow: var(--shadow-lg);
+    position: relative;
+  }
+
+  .pulse-ring {
+    width: 120px; height: 120px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue) 0%, var(--green) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; margin: 0 auto 20px;
+    animation: pulse 2.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(58,143,199,.4); }
+    50% { box-shadow: 0 0 0 18px rgba(58,143,199,.0); }
+  }
+
+  .hero-stats {
+    display: flex; gap: 12px; margin-top: 20px;
+  }
+  .hero-stat {
+    flex: 1; background: var(--sky); border-radius: 14px;
+    padding: 14px; text-align: center;
+  }
+  .hero-stat strong { display: block; font-size: 1.4rem; color: var(--blue-deep); font-family: 'DM Serif Display', serif; }
+  .hero-stat span { font-size: .78rem; color: var(--text-muted); }
+
+  .floating-pill {
+    position: absolute; background: white; border-radius: 50px;
+    padding: 10px 18px; display: flex; align-items: center; gap: 8px;
+    box-shadow: var(--shadow-lg); font-size: .82rem; font-weight: 600;
+    animation: float 3s ease-in-out infinite;
+  }
+  .fp1 { top: -18px; right: 20px; animation-delay: 0s; }
+  .fp2 { bottom: -14px; left: 10px; animation-delay: 1.2s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 90px 5%; }
+  .section-label {
+    font-size: .82rem; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--green-deep); margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::before { content: ''; width: 24px; height: 2px; background: var(--green); display: block; }
+  .section-title { font-size: clamp(2rem, 3.5vw, 2.8rem); margin-bottom: 12px; }
+  .section-sub { color: var(--text-muted); max-width: 560px; margin-bottom: 52px; font-size: 1.02rem; }
+
+  /* ── PRECAUTIONS ── */
+  #precautions { background: var(--white); }
+
+  .precautions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .prec-card {
+    background: var(--offwhite); border-radius: var(--radius);
+    padding: 28px 24px; border: 1px solid var(--border);
+    transition: all .28s; cursor: default;
+  }
+  .prec-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--sky-mid);
+  }
+
+  .prec-icon {
+    width: 54px; height: 54px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 16px;
+  }
+  .prec-card h3 { font-size: 1.18rem; margin-bottom: 14px; color: var(--text); }
+  .prec-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .prec-card ul li {
+    font-size: .9rem; color: var(--text-muted);
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .prec-card ul li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── DISEASES ── */
+  #diseases { background: linear-gradient(160deg, var(--sky) 0%, var(--mint) 100%); }
+
+  .disease-cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 24px;
+  }
+  .disease-card {
+    background: white; border-radius: var(--radius); padding: 28px 24px;
+    box-shadow: var(--shadow); border-top: 4px solid var(--blue);
+    transition: all .28s;
+  }
+  .disease-card:nth-child(2) { border-color: var(--green); }
+  .disease-card:nth-child(3) { border-color: #f5a623; }
+  .disease-card:nth-child(4) { border-color: #e74c3c; }
+  .disease-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+
+  .disease-card h3 { font-size: 1.2rem; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+
+  .info-block { margin-bottom: 14px; }
+  .info-label {
+    font-size: .72rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--text-muted); margin-bottom: 5px;
+  }
+  .info-block p { font-size: .88rem; color: var(--text-muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: .76rem; background: var(--sky); color: var(--blue-deep);
+    border-radius: 6px; padding: 3px 10px; font-weight: 500;
+  }
+  .tag.green { background: var(--mint); color: var(--green-deep); }
+
+  /* ── FIRST AID ── */
+  #firstaid { background: white; }
+
+  .firstaid-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .firstaid-card {
+    border-radius: var(--radius); padding: 28px 24px;
+    border: 1px solid var(--border); background: var(--offwhite);
+    transition: all .28s;
+  }
+  .firstaid-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: var(--sky-mid); }
+
+  .step-header {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
+  }
+  .step-icon {
+    width: 50px; height: 50px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--blue), var(--blue-deep));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; flex-shrink: 0;
+  }
+  .step-icon.green-bg { background: linear-gradient(135deg, var(--green), var(--green-deep)); }
+  .step-icon.orange-bg { background: linear-gradient(135deg, #f5a623, #d4890e); }
+  .step-icon.red-bg { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+
+  .steps { display: flex; flex-direction: column; gap: 10px; }
+  .step {
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .step-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--blue); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .7rem; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+  }
+  .step-num.g { background: var(--green); }
+  .step-num.o { background: #f5a623; }
+  .step-num.r { background: #e74c3c; }
+  .step p { font-size: .88rem; color: var(--text-muted); }
+
+  /* ── HEALTH TIPS ── */
+  #tips { background: linear-gradient(135deg, var(--blue-deep) 0%, #1a5c8a 100%); color: white; }
+
+  #tips .section-label { color: rgba(255,255,255,.7); }
+  #tips .section-label::before { background: rgba(255,255,255,.5); }
+  #tips .section-title { color: white; }
+  #tips .section-sub { color: rgba(255,255,255,.7); }
+
+  .tips-slider { position: relative; overflow: hidden; border-radius: var(--radius); }
+
+  .tips-track {
+    display: flex; gap: 24px;
+    animation: slide 18s linear infinite;
+    width: max-content;
+  }
+  @keyframes slide {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .tips-track:hover { animation-play-state: paused; }
+
+  .tip-card {
+    min-width: 300px; background: rgba(255,255,255,.12);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 16px; padding: 24px;
+    flex-shrink: 0;
+  }
+  .tip-emoji { font-size: 2rem; margin-bottom: 12px; display: block; }
+  .tip-card h4 { font-size: 1.02rem; margin-bottom: 8px; color: white; font-family: 'DM Sans', sans-serif; font-weight: 600; }
+  .tip-card p { font-size: .88rem; color: rgba(255,255,255,.75); }
+
+  /* ── EMERGENCY ── */
+  #emergency { background: #fff5f5; }
+
+  .emergency-hero {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    border-radius: var(--radius); padding: 40px;
+    color: white; margin-bottom: 36px;
+    display: flex; align-items: center; gap: 30px;
+    flex-wrap: wrap;
+  }
+  .emergency-icon { font-size: 4rem; }
+  .emergency-text h3 { font-size: 1.6rem; font-family: 'DM Serif Display', serif; margin-bottom: 8px; }
+  .emergency-text p { opacity: .85; }
+
+  .helplines {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px; margin-bottom: 36px;
+  }
+  .helpline {
+    background: white; border-radius: var(--radius-sm);
+    padding: 20px; border-left: 4px solid #e74c3c;
+    box-shadow: var(--shadow);
+  }
+  .helpline .num { font-size: 1.6rem; font-weight: 700; color: #e74c3c; font-family: 'DM Serif Display', serif; }
+  .helpline .label { font-size: .85rem; color: var(--text-muted); margin-top: 2px; }
+
+  .situations {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .situation {
+    background: white; border-radius: var(--radius-sm);
+    padding: 20px; box-shadow: var(--shadow);
+  }
+  .situation h4 { font-size: .95rem; margin-bottom: 10px; color: var(--text); display: flex; gap: 8px; align-items: center; }
+  .situation ul { list-style: none; }
+  .situation ul li {
+    font-size: .86rem; color: var(--text-muted);
+    padding: 4px 0; border-bottom: 1px solid var(--border);
+    display: flex; gap: 8px;
+  }
+  .situation ul li:last-child { border-bottom: none; }
+  .situation ul li::before { content: '→'; color: #e74c3c; font-weight: 700; }
+
+  /* ── ABOUT ── */
+  #about { background: white; }
+
+  .about-layout { display: flex; gap: 60px; align-items: center; flex-wrap: wrap; }
+  .about-text { flex: 1; min-width: 280px; }
+  .about-text p { color: var(--text-muted); margin-bottom: 16px; }
+
+  .about-visual { flex: 1; min-width: 280px; }
+  .about-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .about-card {
+    background: var(--offwhite); border-radius: 14px;
+    padding: 20px; border: 1px solid var(--border);
+    text-align: center; transition: .25s;
+  }
+  .about-card:hover { background: var(--sky); border-color: var(--sky-mid); }
+  .about-card .icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .about-card p { font-size: .88rem; color: var(--text-muted); }
+  .about-card strong { display: block; font-size: 1rem; color: var(--text); margin-bottom: 4px; }
+
+  /* ── CONTACT ── */
+  #contact { background: linear-gradient(160deg, var(--sky) 0%, var(--mint) 100%); }
+
+  .contact-layout { display: flex; gap: 60px; flex-wrap: wrap; }
+  .contact-info { flex: 1; min-width: 260px; }
+  .contact-info h3 { font-size: 1.5rem; margin-bottom: 12px; }
+  .contact-info p { color: var(--text-muted); margin-bottom: 28px; }
+
+  .contact-details { display: flex; flex-direction: column; gap: 14px; }
+  .contact-detail {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: white; border-radius: 12px; padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .cd-icon {
+    width: 40px; height: 40px; background: var(--sky);
+    border-radius: 10px; display: flex; align-items: center;
+    justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+  }
+  .cd-text strong { display: block; font-size: .88rem; margin-bottom: 2px; }
+  .cd-text span { font-size: .84rem; color: var(--text-muted); }
+
+  .contact-form { flex: 1.2; min-width: 280px; }
+  .form-card {
+    background: white; border-radius: var(--radius);
+    padding: 36px; box-shadow: var(--shadow-lg);
+  }
+  .form-card h3 { font-size: 1.4rem; margin-bottom: 24px; }
+
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 7px; color: var(--text); }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 12px 16px;
+    border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif; font-size: .92rem; color: var(--text);
+    background: var(--offwhite); outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: var(--blue); box-shadow: 0 0 0 3px rgba(58,143,199,.12);
+    background: white;
+  }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+
+  .form-row { display: flex; gap: 14px; }
+  .form-row .form-group { flex: 1; }
+
+  .form-status {
+    display: none; padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    margin-top: 12px; font-size: .9rem; font-weight: 500;
+  }
+  .form-status.success { background: var(--mint); color: var(--green-deep); border: 1px solid rgba(45,170,114,.25); }
+  .form-status.show { display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--text); color: rgba(255,255,255,.7);
+    padding: 48px 5% 28px; text-align: center;
+  }
+  footer .footer-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem; color: white; margin-bottom: 8px;
+    display: block;
+  }
+  footer p { font-size: .88rem; margin-bottom: 20px; }
+  .footer-links { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 28px; }
+  .footer-links a { color: rgba(255,255,255,.6); text-decoration: none; font-size: .88rem; transition: color .2s; }
+  .footer-links a:hover { color: white; }
+  .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,.12); margin-bottom: 20px; }
+  .footer-copy { font-size: .8rem; color: rgba(255,255,255,.4); }
+
+  /* ── MOBILE NAV ── */
+  .mobile-menu {
+    display: none; position: fixed; top: 66px; left: 0; right: 0;
+    background: white; border-bottom: 1px solid var(--border);
+    padding: 16px 5%; z-index: 99; flex-direction: column; gap: 4px;
+    box-shadow: var(--shadow);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: var(--text-muted); text-decoration: none;
+    padding: 11px 14px; border-radius: 8px; font-weight: 500;
+    transition: .2s;
+  }
+  .mobile-menu a:hover { color: var(--blue-deep); background: var(--sky); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #home { flex-direction: column; }
+    .hero-visual { margin-left: 0; margin-top: 40px; max-width: 100%; }
+    .about-layout { flex-direction: column; }
+    .contact-layout { flex-direction: column; }
+    .hero-content h1 { font-size: 2.2rem; }
+  }
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .form-row { flex-direction: column; gap: 0; }
+    .about-cards { grid-template-columns: 1fr; }
+    .tips-track { animation-duration: 24s; }
+    section { padding: 60px 5%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="logo">
+    <span class="logo-icon">✚</span>
+    HealthFirst
+  </a>
+  <ul class="nav-links">
+    <li><a href="#precautions">Precautions</a></li>
+    <li><a href="#diseases">Diseases</a></li>
+    <li><a href="#firstaid">First Aid</a></li>
+    <li><a href="#tips">Health Tips</a></li>
+    <li><a href="#emergency">Emergency</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#precautions" onclick="closeMenu()">Precautions</a>
+  <a href="#diseases" onclick="closeMenu()">Diseases</a>
+  <a href="#firstaid" onclick="closeMenu()">First Aid</a>
+  <a href="#tips" onclick="closeMenu()">Health Tips</a>
+  <a href="#emergency" onclick="closeMenu()">Emergency</a>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#contact" onclick="closeMenu()">Contact Us</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-content">
+    <div class="hero-badge">✦ Trusted Health Information</div>
+    <h1>Your Health,<br><em>Our Priority</em></h1>
+    <p>Access reliable health guidance, disease prevention tips, first aid protocols, and wellness resources — all in one place. Start your journey to better health today.</p>
+    <div class="hero-btns">
+      <a href="#precautions" class="btn-primary">Explore Health Tips</a>
+      <a href="#firstaid" class="btn-secondary">First Aid Guide</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-main">
+      <div class="floating-pill fp1">🩺 Doctor Verified</div>
+      <div class="pulse-ring">🏥</div>
+      <h3 style="text-align:center;font-size:1.3rem;margin-bottom:6px;">Wellness Dashboard</h3>
+      <p style="text-align:center;color:var(--text-muted);font-size:.88rem;margin-bottom:16px;">Your daily health overview</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>8+</strong>
+          <span>Hrs Sleep</span>
+        </div>
+        <div class="hero-stat">
+          <strong>2L</strong>
+          <span>Water Daily</span>
+        </div>
+        <div class="hero-stat">
+          <strong>30m</strong>
+          <span>Exercise</span>
+        </div>
+      </div>
+      <div class="floating-pill fp2">💚 Stay Healthy</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRECAUTIONS -->
+<section id="precautions">
+  <div class="reveal">
+    <div class="section-label">Prevention is Better</div>
+    <h2 class="section-title">Health Precautions</h2>
+    <p class="section-sub">Simple daily habits that build a shield against disease and support long-term wellness.</p>
+  </div>
+  <div class="precautions-grid">
+    <div class="prec-card reveal">
+      <div class="prec-icon" style="background:#e0f2fe;">🧼</div>
+      <h3>General Hygiene</h3>
+      <ul>
+        <li>Wash hands for at least 20 seconds with soap</li>
+        <li>Maintain personal cleanliness and grooming daily</li>
+        <li>Avoid touching your face — eyes, nose, and mouth</li>
+        <li>Keep surroundings clean and well-ventilated</li>
+        <li>Use hand sanitizer when soap isn't available</li>
+      </ul>
+    </div>
+    <div class="prec-card reveal">
+      <div class="prec-icon" style="background:#e6f7f1;">🥗</div>
+      <h3>Healthy Diet</h3>
+      <ul>
+        <li>Eat balanced meals with fruits, vegetables, and proteins</li>
+        <li>Drink 7–8 glasses of water every day</li>
+        <li>Avoid junk, processed, and high-sugar foods</li>
+        <li>Include fiber-rich foods for digestive health</li>
+        <li>Limit excess salt and saturated fats</li>
+      </ul>
+    </div>
+    <div class="prec-card reveal">
+      <div class="prec-icon" style="background:#fff8e1;">🏃</div>
+      <h3>Physical Fitness</h3>
+      <ul>
+        <li>Exercise at least 30 minutes every day</li>
+        <li>Practice yoga or meditation for mental balance</li>
+        <li>Maintain a proper sleep cycle of 7–8 hours</li>
+        <li>Stretch regularly to avoid muscle stiffness</li>
+        <li>Stay active — take stairs, walk more</li>
+      </ul>
+    </div>
+    <div class="prec-card reveal">
+      <div class="prec-icon" style="background:#fce4ec;">🦠</div>
+      <h3>Disease Prevention</h3>
+      <ul>
+        <li>Stay up-to-date with vaccinations and boosters</li>
+        <li>Wear masks in crowded or enclosed spaces</li>
+        <li>Maintain social distancing when required</li>
+        <li>Avoid sharing personal items like towels or utensils</li>
+        <li>Get regular health check-ups and screenings</li>
+      </ul>
+    </div>
+    <div class="prec-card reveal">
+      <div class="prec-icon" style="background:#f3e5f5;">🧠</div>
+      <h3>Mental Health Care</h3>
+      <ul>
+        <li>Practice mindfulness and breathing exercises</li>
+        <li>Talk to friends or family when feeling low</li>
+        <li>Limit social media and screen time</li>
+        <li>Pursue hobbies that bring joy and relaxation</li>
+        <li>Seek professional help when needed — it's okay</li>
+      </ul>
+    </div>
+    <div class="prec-card reveal">
+      <div class="prec-icon" style="background:#e8f5e9;">☀️</div>
+      <h3>Lifestyle Habits</h3>
+      <ul>
+        <li>Avoid smoking, alcohol, and recreational drugs</li>
+        <li>Get sunlight exposure for Vitamin D daily</li>
+        <li>Maintain regular meal timings — skip no meals</li>
+        <li>Stay socially connected with loved ones</li>
+        <li>Practice gratitude and positive thinking</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DISEASES -->
+<section id="diseases">
+  <div class="reveal">
+    <div class="section-label">Know Your Risks</div>
+    <h2 class="section-title">Common Diseases & Prevention</h2>
+    <p class="section-sub">Understanding common illnesses helps you recognize symptoms early and take preventive action.</p>
+  </div>
+  <div class="disease-cards">
+
+    <div class="disease-card reveal">
+      <h3>🤧 Cold & Flu</h3>
+      <div class="info-block">
+        <div class="info-label">Symptoms</div>
+        <p>Runny nose, sore throat, sneezing, fatigue, mild fever, body aches, congestion</p>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Common Causes</div>
+        <p>Rhinovirus (cold), Influenza viruses (flu), weakened immunity, close contact</p>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Prevention Tips</div>
+        <div class="tags">
+          <span class="tag green">Annual flu vaccine</span>
+          <span class="tag green">Wash hands often</span>
+          <span class="tag green">Avoid sick contacts</span>
+          <span class="tag green">Stay hydrated</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="disease-card reveal">
+      <h3>🌡️ Fever</h3>
+      <div class="info-block">
+        <div class="info-label">Symptoms</div>
+        <p>High body temperature (above 38°C), chills, sweating, headache, dehydration</p>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Common Causes</div>
+        <p>Infections (viral/bacterial), inflammatory conditions, heatstroke, medications</p>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Prevention Tips</div>
+        <div class="tags">
+          <span class="tag green">Drink fluids</span>
+          <span class="tag green">Rest adequately</span>
+          <span class="tag green">Treat infections early</span>
+          <span class="tag green">Monitor temperature</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="disease-card reveal">
+      <h3>🩸 Diabetes</h3>
+      <div class="info-block">
+        <div class="info-label">Symptoms</div>
+        <p>Frequent urination, excessive thirst, fatigue, blurred vision, slow-healing wounds</p>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Common Causes</div>
+        <p>Insulin resistance, obesity, genetic factors, poor diet, sedentary lifestyle</p>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Prevention Tips</div>
+        <div class="tags">
+          <span class="tag green">Low sugar diet</span>
+          <span class="tag green">Daily exercise</span>
+          <span class="tag green">Regular blood tests</span>
+          <span class="tag green">Healthy weight</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="disease-card reveal">
+      <h3>💓 Blood Pressure</h3>
+      <div class="info-block">
+        <div class="info-label">Symptoms</div>
+        <p>Headaches, dizziness, nosebleeds, chest pain, shortness of breath, fatigue</p>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Common Causes</div>
+        <p>High salt intake, stress, obesity, genetics, lack of physical activity</p>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Prevention Tips</div>
+        <div class="tags">
+          <span class="tag green">Reduce salt</span>
+          <span class="tag green">Stress management</span>
+          <span class="tag green">Regular monitoring</span>
+          <span class="tag green">No smoking</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FIRST AID -->
+<section id="firstaid">
+  <div class="reveal">
+    <div class="section-label">Be Prepared</div>
+    <h2 class="section-title">First Aid Guide</h2>
+    <p class="section-sub">Quick, calm action in emergencies can save lives. Know these basics by heart.</p>
+  </div>
+  <div class="firstaid-grid">
+
+    <div class="firstaid-card reveal">
+      <div class="step-header">
+        <div class="step-icon">🩹</div>
+        <div>
+          <h3 style="font-size:1.1rem;">Cuts & Wounds</h3>
+          <p style="font-size:.82rem;color:var(--text-muted);">Stop bleeding, prevent infection</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="step-num">1</span><p>Stay calm and apply gentle pressure with a clean cloth</p></div>
+        <div class="step"><span class="step-num">2</span><p>Rinse the wound under clean running water for 2 minutes</p></div>
+        <div class="step"><span class="step-num">3</span><p>Apply an antiseptic like Dettol or Betadine</p></div>
+        <div class="step"><span class="step-num">4</span><p>Cover with a sterile bandage or clean dressing</p></div>
+        <div class="step"><span class="step-num">5</span><p>Seek medical help if the wound is deep or won't stop bleeding</p></div>
+      </div>
+    </div>
+
+    <div class="firstaid-card reveal">
+      <div class="step-header">
+        <div class="step-icon orange-bg">🔥</div>
+        <div>
+          <h3 style="font-size:1.1rem;">Burns</h3>
+          <p style="font-size:.82rem;color:var(--text-muted);">Cool, cover, and care</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="step-num o">1</span><p>Cool the burn under cold (not ice) running water for 10–20 min</p></div>
+        <div class="step"><span class="step-num o">2</span><p>Do NOT apply butter, toothpaste, or oil</p></div>
+        <div class="step"><span class="step-num o">3</span><p>Cover loosely with a sterile, non-fluffy dressing</p></div>
+        <div class="step"><span class="step-num o">4</span><p>Remove jewelry or tight items near the area</p></div>
+        <div class="step"><span class="step-num o">5</span><p>For severe burns, call emergency services immediately</p></div>
+      </div>
+    </div>
+
+    <div class="firstaid-card reveal">
+      <div class="step-header">
+        <div class="step-icon" style="background:linear-gradient(135deg,#ff7043,#e53935);">🌡️</div>
+        <div>
+          <h3 style="font-size:1.1rem;">High Fever</h3>
+          <p style="font-size:.82rem;color:var(--text-muted);">Bring it down safely</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="step-num r">1</span><p>Measure temperature with a thermometer</p></div>
+        <div class="step"><span class="step-num r">2</span><p>Place a cool, damp cloth on the forehead</p></div>
+        <div class="step"><span class="step-num r">3</span><p>Encourage slow sipping of cool water or electrolytes</p></div>
+        <div class="step"><span class="step-num r">4</span><p>Wear light, breathable clothing</p></div>
+        <div class="step"><span class="step-num r">5</span><p>Consult a doctor if fever exceeds 39.4°C or persists 3+ days</p></div>
+      </div>
+    </div>
+
+    <div class="firstaid-card reveal">
+      <div class="step-header">
+        <div class="step-icon green-bg">🦵</div>
+        <div>
+          <h3 style="font-size:1.1rem;">Sprains & Twists</h3>
+          <p style="font-size:.82rem;color:var(--text-muted);">RICE method for recovery</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="step-num g">R</span><p><strong>Rest</strong> — Stop activity and rest the injured area immediately</p></div>
+        <div class="step"><span class="step-num g">I</span><p><strong>Ice</strong> — Apply ice pack wrapped in cloth for 15–20 minutes</p></div>
+        <div class="step"><span class="step-num g">C</span><p><strong>Compress</strong> — Wrap with an elastic bandage, not too tight</p></div>
+        <div class="step"><span class="step-num g">E</span><p><strong>Elevate</strong> — Keep the injured limb raised above heart level</p></div>
+        <div class="step"><span class="step-num g">+</span><p>See a doctor if swelling/pain persists beyond 48 hours</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HEALTH TIPS -->
+<section id="tips">
+  <div class="reveal">
+    <div class="section-label">Daily Wellness</div>
+    <h2 class="section-title" style="color:white;">Daily Health Tips</h2>
+    <p class="section-sub">Small habits, big changes. Hover to pause the tips carousel.</p>
+  </div>
+  <div class="tips-slider reveal">
+    <div class="tips-track" id="tipsTrack">
+      <!-- Tips duplicated for seamless loop -->
+      <div class="tip-card"><span class="tip-emoji">🌅</span><h4>Morning Warm Water</h4><p>Start your day with a glass of warm water to kickstart metabolism and flush toxins.</p></div>
+      <div class="tip-card"><span class="tip-emoji">👁️</span><h4>20-20-20 Rule</h4><p>Every 20 minutes, look at something 20 feet away for 20 seconds to reduce eye strain.</p></div>
+      <div class="tip-card"><span class="tip-emoji">🚶</span><h4>Walk Every Day</h4><p>A 30-minute daily walk improves cardiovascular health, mood, and joint flexibility.</p></div>
+      <div class="tip-card"><span class="tip-emoji">🍎</span><h4>Eat the Rainbow</h4><p>Include a variety of colorful fruits and vegetables to get diverse nutrients and antioxidants.</p></div>
+      <div class="tip-card"><span class="tip-emoji">😴</span><h4>Sleep by 10 PM</h4><p>Your body does most of its repair work between 10 PM–2 AM. Prioritize quality sleep.</p></div>
+      <div class="tip-card"><span class="tip-emoji">🧘</span><h4>5-Min Breathing</h4><p>Box breathing (4-4-4-4) for 5 minutes reduces cortisol and calms the nervous system.</p></div>
+      <div class="tip-card"><span class="tip-emoji">💧</span><h4>Hydrate First</h4><p>Drink water before meals to improve digestion and prevent overeating habits.</p></div>
+      <div class="tip-card"><span class="tip-emoji">🌿</span><h4>Go Outdoors</h4><p>15 minutes of sunlight daily supports Vitamin D production and lifts mood naturally.</p></div>
+      <!-- Duplicates for seamless loop -->
+      <div class="tip-card"><span class="tip-emoji">🌅</span><h4>Morning Warm Water</h4><p>Start your day with a glass of warm water to kickstart metabolism and flush toxins.</p></div>
+      <div class="tip-card"><span class="tip-emoji">👁️</span><h4>20-20-20 Rule</h4><p>Every 20 minutes, look at something 20 feet away for 20 seconds to reduce eye strain.</p></div>
+      <div class="tip-card"><span class="tip-emoji">🚶</span><h4>Walk Every Day</h4><p>A 30-minute daily walk improves cardiovascular health, mood, and joint flexibility.</p></div>
+      <div class="tip-card"><span class="tip-emoji">🍎</span><h4>Eat the Rainbow</h4><p>Include a variety of colorful fruits and vegetables to get diverse nutrients and antioxidants.</p></div>
+      <div class="tip-card"><span class="tip-emoji">😴</span><h4>Sleep by 10 PM</h4><p>Your body does most of its repair work between 10 PM–2 AM. Prioritize quality sleep.</p></div>
+      <div class="tip-card"><span class="tip-emoji">🧘</span><h4>5-Min Breathing</h4><p>Box breathing (4-4-4-4) for 5 minutes reduces cortisol and calms the nervous system.</p></div>
+      <div class="tip-card"><span class="tip-emoji">💧</span><h4>Hydrate First</h4><p>Drink water before meals to improve digestion and prevent overeating habits.</p></div>
+      <div class="tip-card"><span class="tip-emoji">🌿</span><h4>Go Outdoors</h4><p>15 minutes of sunlight daily supports Vitamin D production and lifts mood naturally.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EMERGENCY -->
+<section id="emergency">
+  <div class="reveal">
+    <div class="section-label">Stay Prepared</div>
+    <h2 class="section-title">Emergency Information</h2>
+    <p class="section-sub">In a medical emergency, every second counts. Know who to call and what to do.</p>
+  </div>
+  <div class="emergency-hero reveal">
+    <div class="emergency-icon">🚨</div>
+    <div class="emergency-text">
+      <h3>Stay Calm. Act Fast. Get Help.</h3>
+      <p>In any medical emergency, call for help immediately. Keep emergency numbers saved in your phone and share them with family members. Do not attempt to drive a seriously ill person yourself — call an ambulance.</p>
+    </div>
+  </div>
+  <div class="helplines reveal">
+    <div class="helpline">
+      <div class="num">112</div>
+      <div class="label">🇮🇳 National Emergency Helpline (India)</div>
+    </div>
+    <div class="helpline">
+      <div class="num">102</div>
+      <div class="label">🚑 Ambulance Services</div>
+    </div>
+    <div class="helpline">
+      <div class="num">108</div>
+      <div class="label">🏥 Medical Emergency Response</div>
+    </div>
+    <div class="helpline">
+      <div class="num">1800-180-1104</div>
+      <div class="label">💊 Poison Control Helpline</div>
+    </div>
+    <div class="helpline">
+      <div class="num">iCall: 9152987821</div>
+      <div class="label">🧠 Mental Health Helpline</div>
+    </div>
+    <div class="helpline">
+      <div class="num">101</div>
+      <div class="label">🔥 Fire & Rescue Services</div>
+    </div>
+  </div>
+  <div class="situations reveal">
+    <div class="situation">
+      <h4>❤️ Heart Attack Signs</h4>
+      <ul>
+        <li>Call 112 or 108 immediately</li>
+        <li>Help the person sit or lie comfortably</li>
+        <li>Loosen tight clothing around neck</li>
+        <li>Do NOT give food or water</li>
+        <li>Begin CPR if unconscious and not breathing</li>
+      </ul>
+    </div>
+    <div class="situation">
+      <h4>🧠 Stroke Response</h4>
+      <ul>
+        <li>Remember FAST: Face, Arms, Speech, Time</li>
+        <li>Call emergency services immediately</li>
+        <li>Keep the person awake and comfortable</li>
+        <li>Note the exact time symptoms started</li>
+        <li>Do NOT give aspirin without doctor advice</li>
+      </ul>
+    </div>
+    <div class="situation">
+      <h4>😮 Choking Emergency</h4>
+      <ul>
+        <li>Encourage strong coughing if able</li>
+        <li>Give 5 firm back blows between shoulder blades</li>
+        <li>Perform Heimlich maneuver if needed</li>
+        <li>Call 108 if obstruction not cleared</li>
+        <li>For infants, use modified technique only</li>
+      </ul>
+    </div>
+    <div class="situation">
+      <h4>🩸 Severe Bleeding</h4>
+      <ul>
+        <li>Apply firm, direct pressure to the wound</li>
+        <li>Use a clean cloth or bandage</li>
+        <li>Elevate the bleeding limb if possible</li>
+        <li>Do NOT remove embedded objects</li>
+        <li>Call emergency services for serious wounds</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-layout">
+    <div class="about-text reveal">
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-title">About HealthFirst</h2>
+      <p>HealthFirst is a dedicated health awareness platform built with a single mission: to make reliable, actionable health information accessible to everyone — regardless of location or background.</p>
+      <p>We believe that informed individuals make healthier choices. Our content is carefully curated and presented in simple language so that families, students, and individuals can understand and apply these guidelines in daily life.</p>
+      <p>This platform covers preventive health, disease awareness, first aid, and mental wellness — because true health is holistic. No ads, no subscriptions, no barriers. Just honest, helpful health information.</p>
+      <a href="#precautions" class="btn-primary" style="display:inline-block;margin-top:20px;">Start Reading</a>
+    </div>
+    <div class="about-visual reveal">
+      <div class="about-cards">
+        <div class="about-card">
+          <div class="icon">🎯</div>
+          <strong>Our Mission</strong>
+          <p>Spread health awareness and empower prevention</p>
+        </div>
+        <div class="about-card">
+          <div class="icon">🔬</div>
+          <strong>Evidence-Based</strong>
+          <p>Information grounded in medical best practices</p>
+        </div>
+        <div class="about-card">
+          <div class="icon">🌍</div>
+          <strong>Accessible</strong>
+          <p>Free for everyone, everywhere, always</p>
+        </div>
+        <div class="about-card">
+          <div class="icon">💚</div>
+          <strong>Holistic Care</strong>
+          <p>Mind, body, and lifestyle — all covered</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-sub">Have questions, suggestions, or want to contribute? We'd love to hear from you.</p>
+  </div>
+  <div class="contact-layout">
+    <div class="contact-info reveal">
+      <h3>We're here to help</h3>
+      <p>Whether you have a health query, want to suggest a topic, or simply want to share feedback — reach out anytime.</p>
+      <div class="contact-details">
+        <div class="contact-detail">
+          <div class="cd-icon">📧</div>
+          <div class="cd-text">
+            <strong>Email Us</strong>
+            <span>hello@healthfirst.care</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="cd-icon">📞</div>
+          <div class="cd-text">
+            <strong>Health Helpline</strong>
+            <span>1800-HEALTH-1 (Toll Free)</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="cd-icon">📍</div>
+          <div class="cd-text">
+            <strong>Our Office</strong>
+            <span>New Delhi, India — 110001</span>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="cd-icon">🕐</div>
+          <div class="cd-text">
+            <strong>Available</strong>
+            <span>Monday – Saturday, 9 AM – 6 PM IST</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-card">
+        <h3>Send a Message</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="Arjun">
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="Sharma">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="arjun@example.com">
+        </div>
+        <div class="form-group">
+          <label for="subject">Topic</label>
+          <select id="subject">
+            <option value="">Select a topic...</option>
+            <option>General Health Query</option>
+            <option>Disease Information</option>
+            <option>First Aid Guidance</option>
+            <option>Content Suggestion</option>
+            <option>Feedback</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" placeholder="Type your message here..."></textarea>
+        </div>
+        <button class="btn-primary" onclick="submitForm()" style="width:100%;text-align:center;">Send Message ✉️</button>
+        <div class="form-status" id="formStatus">
+          ✅ Thank you! Your message has been sent. We'll get back to you within 24 hours.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">✚ HealthFirst</span>
+  <p>Spreading health awareness, one tip at a time.</p>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#precautions">Precautions</a>
+    <a href="#diseases">Diseases</a>
+    <a href="#firstaid">First Aid</a>
+    <a href="#tips">Health Tips</a>
+    <a href="#emergency">Emergency</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <hr class="footer-divider">
+  <p class="footer-copy">© 2025 HealthFirst. Made with 💚 for better health awareness. Not a substitute for professional medical advice.</p>
+</footer>
+
+<script>
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => obs.observe(r));
+
+  // Contact form
+  function submitForm() {
+    const name = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const msg = document.getElementById('message').value.trim();
+    const status = document.getElementById('formStatus');
+
+    if (!name || !email || !msg) {
+      status.textContent = '⚠️ Please fill in your name, email, and message before submitting.';
+      status.className = 'form-status show';
+      status.style.background = '#fff3e0';
+      status.style.color = '#e65100';
+      status.style.border = '1px solid rgba(230,81,0,.2)';
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      status.textContent = '⚠️ Please enter a valid email address.';
+      status.className = 'form-status show';
+      status.style.background = '#fff3e0';
+      status.style.color = '#e65100';
+      status.style.border = '1px solid rgba(230,81,0,.2)';
+      return;
+    }
+
+    status.textContent = '✅ Thank you! Your message has been received. We\'ll respond within 24 hours.';
+    status.className = 'form-status success show';
+    status.style = '';
+    status.className = 'form-status show success';
+
+    ['fname','lname','email','subject','message'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+  }
+</script>
+</body>
+</html>
